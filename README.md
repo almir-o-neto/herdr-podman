@@ -34,7 +34,7 @@ cd ~/herdr-podman
 ./install.sh
 ```
 
-(Do not clone directly into `~/.config/herdr-app/mods/`: the repo root has a `mod.json`, so Herdr would treat the clone itself as a third mod. `install.sh` copies the runtime files to the right folders.)
+(Do not clone directly into `~/.config/herdr-app/mods/`: Herdr would only look inside a clone's `mods/` folder anyway. `install.sh` copies each `mods/<name>/` folder from the clone into Herdr's mods folder.)
 
 `install.sh` copies the runtime files into Herdr's mods folder:
 
@@ -118,8 +118,8 @@ Palette commands:
 
 ```text
 herdr-podman/
-  main.js, podman.js, mod.json, *.svg   # the Podman pane mod itself
-  companion/sheet-tabs-podman/          # tabs bar clone with the Podman toggle button
+  mods/podman/                          # the Podman pane mod itself
+  mods/sheet-tabs-podman/               # tabs bar clone with the Podman toggle button
   install.sh                            # installs both mods into Herdr
   keys.json                             # expected keybinding
   README.md, RECIPE.md, preview.png
