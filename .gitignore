@@ -1,0 +1,6 @@
+# Written by Herdr at runtime
+gpui-kit.d.ts
+jsconfig.json
+*.error
+node_modules/
+.DS_Store

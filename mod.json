@@ -1,0 +1,33 @@
+{
+  "place": "right",
+  "size": 360,
+  "title": "Podman",
+  "focusable": true,
+  "palette": [
+    {
+      "title": "Podman: Refresh Containers",
+      "command": "podman.refresh",
+      "group": "Containers",
+      "words": "podman docker ps reload containers"
+    },
+    {
+      "title": "Podman: Add Compose File…",
+      "command": "podman.add",
+      "group": "Containers",
+      "words": "podman compose yaml stack pick"
+    },
+    {
+      "title": "Podman: Add Compose from Current Folder",
+      "command": "podman.add-current",
+      "group": "Containers",
+      "words": "podman compose current folder directory stack"
+    },
+    {
+      "title": "Podman: Toggle Pane",
+      "command": "layout.toggle",
+      "args": { "id": "podman" },
+      "group": "Containers",
+      "words": "podman hide show panel dock toggle sidebar"
+    }
+  ]
+}

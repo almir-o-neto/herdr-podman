@@ -1,0 +1,5 @@
+{
+  "layout:main-git": {
+    "ctrl-cmd-d": "layout.toggle:podman"
+  }
+}
