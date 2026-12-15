@@ -5,7 +5,7 @@ import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input, ScrollHandle } from "gpui-base";
 import {
   checking, exec, focused, home, layout, nextCommand, notify, panes, pickFiles,
-  readTextFile, run, setShared, shared, spaces, theme, window as appWindow,
+  props, readTextFile, run, setShared, shared, spaces, theme, window as appWindow,
 } from "herdr";
 import * as pm from "./podman.js";
 
@@ -101,6 +101,10 @@ function currentFolder() {
 
 export default class PodmanPane extends View {
   init(_props, cx) {
+    // The floating layout block only draws the "Show Podman" chip while the docked
+    // pane is hidden; it needs no polling, input or command loop of its own.
+    this.floatingToggle = props()?.floatingToggle === true;
+    if (this.floatingToggle) return;
     this.containers = [];
     this.loaded = false;
     this.error = "";
@@ -328,7 +332,7 @@ export default class PodmanPane extends View {
   layoutBlock() {
     const walk = (node) => {
       if (!node || typeof node !== "object") return null;
-      if (node.content?.mod === MOD) return node;
+      if (node.content?.mod === MOD && node.content?.props?.floatingToggle !== true) return node;
       for (const child of node.children ?? []) {
         const found = walk(child);
         if (found) return found;
@@ -336,6 +340,24 @@ export default class PodmanPane extends View {
       return null;
     };
     return walk(layout());
+  }
+
+  renderFloatingToggle() {
+    const block = this.layoutBlock();
+    if (!block || !block.hidden) return div();
+    const t = theme();
+    return h_flex().id("podman-untoggle").h(26).px(10).gap(6).items_center()
+      .rounded(6).cursor_pointer().text_size(11.5).font_medium().text_color(t.foreground)
+      .role("button").accessibility_label("Show Podman pane")
+      .tooltip("Show Podman pane (Ctrl+Cmd+D)")
+      .hover((s) => s.bg(t.hover).text_color(t.accent))
+      .child(icon("container", 13).text_color(t.accent))
+      .child("Show Podman")
+      .on_click((_e, cx) => {
+        cx.stop_propagation();
+        const current = this.layoutBlock();
+        if (current?.id) run("layout.toggle", { id: current.id });
+      });
   }
 
   togglePane() {
@@ -675,6 +697,7 @@ export default class PodmanPane extends View {
   }
 
   render() {
+    if (this.floatingToggle) return this.renderFloatingToggle();
     const t = theme();
     const saved = this.savedFiles();
     const stacks = pm.allComposeStacks(this.containers, saved);

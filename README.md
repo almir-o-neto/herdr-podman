@@ -41,10 +41,12 @@ The pane is a layout block with `content.mod === "podman"`. Hide/show it with:
 - the panel icon button in the pane header (hides the docked block, or closes a split mod pane)
 - the command palette entry **Podman: Toggle Pane** (`layout.toggle { id: "podman" }`)
 - `ctrl-cmd-d`, bound in `keys.json` (`layout.toggle:podman`)
+- the floating **Show Podman** chip that appears at the right edge while the pane is hidden
 
-Herdr's auto-dock gives a new block a random id. For the palette entry and
-keybinding to find the pane, give the block the stable id `podman` in your
-personal layout, e.g.:
+The floating chip is a second copy of the mod with `props: { floatingToggle: true }`.
+It renders nothing while the docked pane is visible and draws the chip only when
+the block is hidden; clicking it runs `layout.toggle` to show the pane again. Add
+it to your personal layout at the root, next to `children`:
 
 ```json
 {
@@ -55,8 +57,22 @@ personal layout, e.g.:
 }
 ```
 
-The current `main-git` layout already uses this id. Merge `keys.json` into
-`~/.config/herdr-app/keys.json` (adjust the layout section name if yours differs):
+```json
+"floating": [
+  {
+    "id": "podman-untoggle",
+    "content": { "mod": "podman", "props": { "floatingToggle": true } },
+    "edge": "right",
+    "align": "center"
+  }
+]
+```
+
+Herdr's auto-dock gives a new block a random id. For the palette entry and
+keybinding to find the pane, give the block the stable id `podman` in your
+personal layout. The current `main-git` layout already uses this id and the
+floating block. Merge `keys.json` into `~/.config/herdr-app/keys.json` (adjust
+the layout section name if yours differs):
 
 ```json
 {
